@@ -22,7 +22,11 @@ var U=F+"?post="+encodeURIComponent(id)+"&s="+encodeURIComponent(s)+"&json=1";
 fetch(U).then(function(r){return r.json();}).then(function(n){
  if(!n.ok){msg("Not valid","This link is not valid.");return;}
  if(n.posted){msg("Already posted","This notice was posted earlier.");return;}
- A.innerHTML='<h2>'+esc(n.state)+' update</h2><p>Edit the lines below if you like, then post. The official link and DocPulsee.in are added automatically.</p><textarea id="t" rows="10">'+esc(n.text)+'</textarea><p style="margin-top:10px">Official notice: <a href="'+esc(n.url)+'">'+esc(n.url)+'</a></p><button id="b">Post to group</button>';
+ // news items (29 Nov, owner): never show the news site's name; the group post carries no source name and no link
+ var news=/^news/i.test(n.state||"")||/medicaldialogues|news18|ndtv|indiatoday|timesofindia|hindustantimes|shiksha|careers360|collegedunia/i.test(n.url||"");
+ A.innerHTML=news
+  ?'<h2>Counselling update</h2><p>Write it in our own words, then post. It goes to the group as "Counselling update" with no source name and no link, plus DocPulsee.in/updates.</p><textarea id="t" rows="10">'+esc(n.text)+'</textarea><p style="margin-top:10px"><a href="'+esc(n.url)+'">Read the full article</a> (only for you, not posted)</p><button id="b">Post to group</button>'
+  :'<h2>'+esc(n.state)+' update</h2><p>Edit the lines below if you like, then post. The official link and DocPulsee.in are added automatically.</p><textarea id="t" rows="10">'+esc(n.text)+'</textarea><p style="margin-top:10px">Official notice: <a href="'+esc(n.url)+'">'+esc(n.url)+'</a></p><button id="b">Post to group</button>';
  document.getElementById("b").onclick=function(){var b=this;b.disabled=true;b.textContent="Posting…";
   fetch(U,{method:"POST",headers:{"Content-Type":"text/plain"},body:document.getElementById("t").value}).then(function(r){return r.json();}).then(function(j){
    var M={posted:["Posted to the group","The notice is now in the DocPulsee Telegram group."],already:["Already posted","This notice was posted earlier, so nothing was sent again."],bad:["Not valid","This link is not valid."],missing:["Not found","This notice is no longer in the list."],notoken:["Could not post","The bot is not set up."]};
