@@ -296,7 +296,7 @@ window.DpR2New=function(p){useTick();var res=p.res||[];if(!D||!res.length||!wind
  return h("div",{className:"dp-r2-sum dp-r2-new","data-r2new":hit.length},h("b",null,"New in Round 3 for you: "),tot+" new seat"+(tot>1?"s":"")+" open for "+(cat==="GN"?"UR":cat)+" in branches and states where you can already get a seat. They have no past cutoff, so many students skip them.",
   h("div",{className:"dp-r2-ex"},hit.slice(0,3).map(function(x,i){return h("div",{key:i},"• "+nm(x.r)+" · "+x.r.Spec_Norm+(x.r.Deg&&x.r.Deg!=="MD"&&x.r.Deg!=="MS"?" ("+x.r.Deg+")":"")+" · "+x.n+" seat"+(x.n>1?"s":"")+"");})),
   hit.length>3?h("div",{className:"dp-r2-more"},"+"+(hit.length-3)+" more courses like these"):null);};
-})();</script><script>window.__dpQ0=location.search;</script><link rel="preload" as="script" href="/assets/pt-a5b077e16a.js">
+})();</script><script>window.__dpQ0=location.search;</script><link rel="preload" as="script" href="/assets/pt-f57744be38.js">
 </head>
 <body class="text-slate-800 font-sans min-h-screen flex flex-col">
 <!-- Offer banner: driven by the owner's offers (table "offers"). Shows, counts down, switches the price and hides itself automatically. -->
@@ -2076,7 +2076,7 @@ window.DATA = null;
 #dp-tl-peek .dk-n a{color:#0f766e;font-weight:700}
 
 </style>
-<script defer src="/assets/pt-a5b077e16a.js"></script>
+<script defer src="/assets/pt-f57744be38.js"></script>
 
 <nav class="hn-tab" aria-label="Quick">
 <button type="button" onclick="hnPredict(true)"><span class="hn-e">🎯</span><small>Predict</small></button>
@@ -2435,5 +2435,21 @@ html body.dp-ini main>section#neetpg-app-wrap#neetpg-app-wrap{display:block!impo
 .iic-src{font-size:11.5px;color:#6b7280;margin-top:12px;line-height:1.4}
 @media (prefers-color-scheme:dark){.iic-card{background:#16142e;color:#e0e7ff}.iic-tl li .d{color:#e0e7ff}.iic-tl li{border-color:#2a2750}.iic-next{background:#25215a}.iic-next b{color:#c7d2fe}.iic-ul{color:#e5e7eb}.iic-tl li.nx{background:#3b3412}.iic-h{color:#a5b4fc}}
 </style>
-</body>
+<style id="dp-xg-css">
+.v2 .hn-tab{background:rgba(255,255,255,.84)!important;-webkit-backdrop-filter:blur(28px) saturate(140%)!important;backdrop-filter:blur(28px) saturate(140%)!important;
+ border:1px solid rgba(15,20,25,.08)!important;border-radius:999px!important;box-shadow:0 10px 30px -6px rgba(15,20,25,.20),0 2px 6px rgba(15,20,25,.06),inset 0 1px 0 rgba(255,255,255,.85)!important;
+ padding-top:6px!important;padding-bottom:6px!important;background-image:none!important}
+.v2 .hn-tab:before,.v2 .hn-tab:after{opacity:0!important}
+.v2 .hn-tab button,.v2 .hn-tab a{position:relative;border-radius:999px!important;transition:background-color .18s ease,transform .12s ease}
+.v2 .hn-tab .hn-e{background:transparent!important;box-shadow:none!important;color:#0f1419!important;border:0!important}
+.v2 .hn-tab .hn-e:before,.v2 .hn-tab .hn-e:after{display:none!important}
+.v2 .hn-tab .hn-e svg{filter:none!important;color:#0f1419!important;stroke:currentColor!important;stroke-width:1.9!important;width:24px!important;height:24px!important}
+.v2 .hn-tab small{color:#536471!important;font-weight:600!important;text-shadow:none!important}
+.v2 .hn-tab .xg-on{background:rgba(15,20,25,.08)!important}
+.v2 .hn-tab .xg-on small{color:#0f1419!important;font-weight:800!important}
+.v2 .hn-tab .xg-on .hn-e svg{stroke-width:2.4!important}
+.v2 .hn-tab button.dpa-hop .hn-e,.v2 .hn-tab .hn-e{animation:none!important}
+.v2 .hn-tab button:active,.v2 .hn-tab a:active{transform:scale(.92)}
+.v2 .hn-tab .dk-sep{background:rgba(15,20,25,.10)!important;box-shadow:none!important}
+</style></body>
 </html>
